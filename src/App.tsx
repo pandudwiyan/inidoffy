@@ -208,12 +208,14 @@ const links = [
     label: "Support me with a tip",
     url: "https://trakteer.id/inidoffy",
     icon: TrakteerIcon,
+    hidden: true,
   },
   {
     name: "Youtube",
     label: "Like, comment, and subscribe",
     url: "https://www.youtube.com/@inidoflamingo",
     icon: YoutubeIcon,
+    hidden: true,
   },
   {
     name: "Exness",
@@ -369,7 +371,7 @@ export default function App() {
 
         {/* Links Section */}
         <div className="w-full space-y-4 mb-20">
-          {links.map((link, index) => (
+          {links.filter((link) => !link.hidden).map((link, index) => (
             <motion.a
               key={link.name}
               href={link.url}
