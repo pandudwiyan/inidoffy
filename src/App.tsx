@@ -104,7 +104,7 @@ const ValetaxIcon = ({ size = 20 }: { size?: number }) => (
   </svg>
 );
 
-const MyAppsIcon = ({ size = 20 }: { size?: number }) => (
+const MyGamesIcon = ({ size = 20 }: { size?: number }) => (
   <svg
     width={size}
     height={size}
@@ -112,50 +112,22 @@ const MyAppsIcon = ({ size = 20 }: { size?: number }) => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <rect
-      x="3"
-      y="3"
-      width="7"
-      height="7"
-      rx="2"
+    <path
+      d="M6 8h12a4 4 0 0 1 4 4.2l-.6 4.2a2.6 2.6 0 0 1-4.5 1.3L15 15.5H9l-1.9 2.2a2.6 2.6 0 0 1-4.5-1.3L2 12.2A4 4 0 0 1 6 8z"
       fill="currentColor"
       fillOpacity="0.3"
       stroke="currentColor"
       strokeWidth="2"
+      strokeLinejoin="round"
     />
-    <rect
-      x="14"
-      y="3"
-      width="7"
-      height="7"
-      rx="2"
-      fill="currentColor"
-      fillOpacity="0.3"
+    <path
+      d="M7 10.5v4M5 12.5h4"
       stroke="currentColor"
       strokeWidth="2"
+      strokeLinecap="round"
     />
-    <rect
-      x="3"
-      y="14"
-      width="7"
-      height="7"
-      rx="2"
-      fill="currentColor"
-      fillOpacity="0.3"
-      stroke="currentColor"
-      strokeWidth="2"
-    />
-    <rect
-      x="14"
-      y="14"
-      width="7"
-      height="7"
-      rx="2"
-      fill="currentColor"
-      fillOpacity="0.3"
-      stroke="currentColor"
-      strokeWidth="2"
-    />
+    <circle cx="15.5" cy="11" r="1.2" fill="currentColor" />
+    <circle cx="18" cy="13.5" r="1.2" fill="currentColor" />
   </svg>
 );
 
@@ -230,10 +202,10 @@ const links = [
     icon: ValetaxIcon,
   },
   {
-    name: "My Apps",
-    label: "All Indicators by Doflamingo",
+    name: "My Games",
+    label: "Free to play, right in your browser",
     url: "https://landingpage-self-sigma.vercel.app/",
-    icon: MyAppsIcon,
+    icon: MyGamesIcon,
   }
 ];
 
