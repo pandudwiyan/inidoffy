@@ -12,8 +12,10 @@ import { GoogleGenAI } from "@google/genai";
 import { 
   Sparkles,
   ArrowRight,
-  ExternalLink
+  ExternalLink,
+  QrCode
 } from "lucide-react";
+import { SupportQrModal } from "./components/SupportQrModal";
 
 // --- Custom Icons ---
 
@@ -172,6 +174,32 @@ function Scene() {
   );
 }
 
+const SupportMeIcon = ({ size = 20 }: { size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M12 20.5C12 20.5 4 15.2 4 9.5C4 6.9 6 4.8 8.5 4.8C10 4.8 11.3 5.6 12 6.8C12.7 5.6 14 4.8 15.5 4.8C18 4.8 20 6.9 20 9.5C20 15.2 12 20.5 12 20.5Z"
+      fill="currentColor"
+      fillOpacity="0.25"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M12 10.2V14.2M10 12.2H14"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
 // --- UI Components ---
 
 const links = [
@@ -243,6 +271,7 @@ export default function App() {
     nickname: "Skizoo",
     avatar: "https://unavatar.io/tiktok/inidoffy"
   });
+  const [isSupportOpen, setIsSupportOpen] = useState(false);
 
   // Dynamic TikTok Data Fetching via Gemini
   useEffect(() => {
@@ -373,6 +402,34 @@ export default function App() {
               <ExternalLink size={18} className="text-white/10 group-hover:text-white/40 transition-all" />
             </motion.a>
           ))}
+
+          {/* Support Me QR Popup Trigger */}
+          <motion.button
+            type="button"
+            onClick={() => setIsSupportOpen(true)}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 + links.filter((link) => !link.hidden).length * 0.1, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.05)" }}
+            whileTap={{ scale: 0.98 }}
+            className="w-full text-left group flex items-center justify-between p-5 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-md transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          >
+            <div className="flex items-center gap-5">
+              <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-white/60 group-hover:text-white transition-colors">
+                <SupportMeIcon size={20} />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-lg font-semibold text-white/90 group-hover:text-white transition-colors">
+                  Support Me
+                </span>
+                <span className="text-xs text-white/30">
+                  Scan QRIS
+                </span>
+              </div>
+            </div>
+
+            <QrCode size={18} className="text-white/10 group-hover:text-white/40 transition-all" />
+          </motion.button>
         </div>
 
         {/* Footer */}
@@ -392,6 +449,9 @@ export default function App() {
           </div>
         </motion.footer>
       </div>
-    </main>
+      <SupportQrModal
+        isOpen={isSupportOpen}
+        onClose={() => setIsSupportOpen(false)}
+      />    </main>
   );
 }
