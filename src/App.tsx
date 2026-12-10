@@ -106,7 +106,7 @@ const ValetaxIcon = ({ size = 20 }: { size?: number }) => (
   </svg>
 );
 
-const MyGamesIcon = ({ size = 20 }: { size?: number }) => (
+const MyDesktopIcon = ({ size = 20 }: { size?: number }) => (
   <svg
     width={size}
     height={size}
@@ -114,22 +114,11 @@ const MyGamesIcon = ({ size = 20 }: { size?: number }) => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
   >
-    <path
-      d="M6 8h12a4 4 0 0 1 4 4.2l-.6 4.2a2.6 2.6 0 0 1-4.5 1.3L15 15.5H9l-1.9 2.2a2.6 2.6 0 0 1-4.5-1.3L2 12.2A4 4 0 0 1 6 8z"
-      fill="currentColor"
-      fillOpacity="0.3"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M7 10.5v4M5 12.5h4"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    />
-    <circle cx="15.5" cy="11" r="1.2" fill="currentColor" />
-    <circle cx="18" cy="13.5" r="1.2" fill="currentColor" />
+    {/* Windows 11 logo: four panes */}
+    <path d="M3 3h8.5v8.5H3z" fill="currentColor" />
+    <path d="M12.5 3H21v8.5h-8.5z" fill="currentColor" />
+    <path d="M3 12.5h8.5V21H3z" fill="currentColor" />
+    <path d="M12.5 12.5H21V21h-8.5z" fill="currentColor" />
   </svg>
 );
 
@@ -230,10 +219,10 @@ const links = [
     icon: ValetaxIcon,
   },
   {
-    name: "My Games",
-    label: "Free to play, right in your browser",
+    name: "My Desktop",
+    label: "A Windows 11 desktop, right in your browser",
     url: "https://landingpage-self-sigma.vercel.app/",
-    icon: MyGamesIcon,
+    icon: MyDesktopIcon,
   }
 ];
 
